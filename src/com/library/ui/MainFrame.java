@@ -101,6 +101,7 @@ public class MainFrame extends JFrame {
             }
         };
         this.table = new JTable(this.tableModel);
+        this.table.setAutoCreateRowSorter(true);
 
         JScrollPane scrollPane = new JScrollPane(this.table);
         this.add(scrollPane, BorderLayout.CENTER);
@@ -197,14 +198,15 @@ public class MainFrame extends JFrame {
     }
 
     private void handleEdit() {
-        int row = table.getSelectedRow();
-        if (row == -1) {
+        int viewRow = table.getSelectedRow();
+        if (viewRow == -1) {
             JOptionPane.showMessageDialog(this, "Select a row first.");
             return;
         }
 
         try {
-            int oldId = (int) tableModel.getValueAt(row, 0);
+            int modelRow = table.convertRowIndexToModel(viewRow);
+            int oldId = (int) tableModel.getValueAt(viewRow, 0);
             int id = Integer.parseInt(idField.getText().trim());
             int year = Integer.parseInt(yearField.getText().trim());
             String title = titleField.getText().trim();
@@ -236,15 +238,16 @@ public class MainFrame extends JFrame {
     }
 
     private void handleDelete() {
-        int row = table.getSelectedRow();
-        if (row == -1) {
+        int viewRow = table.getSelectedRow();
+        if (viewRow == -1) {
             JOptionPane.showMessageDialog(this, "Select a row first.");
             return;
         }
 
         int confirm = JOptionPane.showConfirmDialog(this, "Delete selected item?", "Confirm", JOptionPane.YES_NO_OPTION);
         if (confirm == JOptionPane.YES_OPTION) {
-            int id = (int) tableModel.getValueAt(row, 0);
+            int modelRow = table.convertRowIndexToModel(viewRow);
+            int id = (int) tableModel.getValueAt(modelRow, 0);
             library.remove(id);
             refreshTable(library.getAll());
         }
@@ -255,15 +258,16 @@ public class MainFrame extends JFrame {
     }
 
     private void handleBorrow() {
-        int row = table.getSelectedRow();
-        if (row == -1) {
+        int viewRow = table.getSelectedRow();
+        if (viewRow == -1) {
             JOptionPane.showMessageDialog(this, "Select a row first.");
             return;
         }
 
         String borrower = JOptionPane.showInputDialog(this, "Borrower's name:");
         if (borrower != null && !borrower.trim().isEmpty()) {
-            int id = (int) tableModel.getValueAt(row, 0);
+            int modelRow = table.convertRowIndexToModel(viewRow);
+            int id = (int) tableModel.getValueAt(modelRow, 0);
             for (LibraryItem item : library.getAll()) {
                 if (item.getId() == id) {
                     item.borrow(borrower.trim());
@@ -275,13 +279,13 @@ public class MainFrame extends JFrame {
     }
 
     private void handleReturn() {
-        int row = table.getSelectedRow();
-        if (row == -1) {
+        int viewRow = table.getSelectedRow();
+        if (viewRow == -1) {
             JOptionPane.showMessageDialog(this, "Select a row first.");
             return;
         }
-
-        int id = (int) tableModel.getValueAt(row, 0);
+        int modelRow = table.convertRowIndexToModel(viewRow);
+        int id = (int) tableModel.getValueAt(modelRow   , 0);
         for (LibraryItem item : library.getAll()) {
             if (item.getId() == id) {
                 item.returnItem();
