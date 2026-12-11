@@ -29,7 +29,7 @@ public abstract class LibraryItem implements Borrowable {
     }
 
     public void setTitle(String title) {
-        if (title != null || !title.isEmpty()) {
+        if (title != null && !title.trim().isEmpty()) {
             this.title = title.trim();
         }
     }
@@ -39,8 +39,8 @@ public abstract class LibraryItem implements Borrowable {
     }
 
     public void setYear(int year) {
-        if (year > 1450 && year < 2026) {
-            this.title = title;
+        if (year > 1450 && year <= 2026) {
+            this.year = year;
         }
     }
 

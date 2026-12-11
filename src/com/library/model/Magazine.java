@@ -1,25 +1,25 @@
 package com.library.model;
 
 public class Magazine extends LibraryItem {
-    private int issueNumber;
+    private String issueNumber;
 
-    public Magazine(int id, String title, int year, int issueNumber) {
+    public Magazine(int id, String title, int year, String issueNumber) {
         super(id, title, year);
-        this.issueNumber = issueNumber;
+        setIssueNumber(issueNumber);
     }
 
-    public int getIssueNumber() {
+    public String getIssueNumber() {
         return issueNumber;
     }
 
-    public void setIssueNumber(int issueNumber) {
-        if (issueNumber > 0) {
+    public void setIssueNumber(String issueNumber) {
+        if (issueNumber != null && !issueNumber.trim().isEmpty()) {
             this.issueNumber = issueNumber;
         }
     }
 
     @Override
     public String getDetails() {
-        return "Magazine: " + getTitle() + " (Issue #" + issueNumber + ", " + getYear() + ")";
+        return "Issue #" + issueNumber;
     }
 }

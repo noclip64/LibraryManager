@@ -1,6 +1,6 @@
 package com.library.model;
 
-public class Book extends LibraryItem{
+public class Book extends LibraryItem {
     private String author;
     private String genre;
 
@@ -32,6 +32,10 @@ public class Book extends LibraryItem{
 
     @Override
     public String getDetails() {
-        return "Book: " + getTitle() + " by " + author + " [" + genre + ", " + getYear() + "]";
+        String base = getTitle() + " by " + author;
+        if (genre != null && !genre.trim().isEmpty()) {
+            return base + " [" + genre.trim() + "]";
+        }
+        return base;
     }
 }

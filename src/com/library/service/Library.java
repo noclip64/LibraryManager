@@ -1,11 +1,11 @@
 package com.library.service;
 
 import com.library.model.LibraryItem;
+
 import java.util.ArrayList;
-import java.util.Locale;
 
 public class Library {
-    private ArrayList<LibraryItem> items;
+    private final ArrayList<LibraryItem> items;
 
     public Library() {
         this.items = new ArrayList<>();
