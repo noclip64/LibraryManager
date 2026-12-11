@@ -99,6 +99,14 @@ public class MainFrame extends JFrame {
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
+
+            @Override
+            public Class<?> getColumnClass(int columnIndex) {
+                if (columnIndex == 0 || columnIndex == 4) {
+                    return Integer.class;
+                }
+                return String.class;
+            }
         };
         this.table = new JTable(this.tableModel);
         this.table.setAutoCreateRowSorter(true);
@@ -285,7 +293,7 @@ public class MainFrame extends JFrame {
             return;
         }
         int modelRow = table.convertRowIndexToModel(viewRow);
-        int id = (int) tableModel.getValueAt(modelRow   , 0);
+        int id = (int) tableModel.getValueAt(modelRow, 0);
         for (LibraryItem item : library.getAll()) {
             if (item.getId() == id) {
                 item.returnItem();
